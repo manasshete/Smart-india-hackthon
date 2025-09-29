@@ -7,6 +7,8 @@ import placeRoutes from "./routes/placeRoutes.js";
 import authRoutes from "./routes/authRoutes.js";
 import { protect } from "./middleware/authMiddleware.js";
 import guideRoutes from './routes/guideRoutes.js';
+import bookingRoutes from "./routes/bookingRoutes.js";
+
 
 
 
@@ -28,7 +30,8 @@ app.get("/test", (req, res) => res.send("Server working"));
 // auth routes
 app.use("/api/auth", authRoutes);
 app.use("/api/places", placeRoutes);
-app.use("/api/guide", guideRoutes);
+app.use("/api/guides", guideRoutes);
+app.use("/api/bookings", bookingRoutes);
 
 
 
@@ -39,5 +42,5 @@ app.get("/api/protected", protect, (req, res) => {
   res.json({ message: "You are authorized", user: req.user });
 });
 
-const PORT = process.env.PORT || 4000;
+const PORT = process.env.PORT || 3000;
 app.listen(PORT, () => console.log(`✅ Server running on http://localhost:${PORT}`));
